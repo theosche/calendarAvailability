@@ -1,0 +1,26 @@
+# Dépendances et build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets : ne jamais committer
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+
+# Tests / couverture
+coverage/
+.vitest/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
