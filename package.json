@@ -1,0 +1,44 @@
+{
+  "name": "dispo-salles",
+  "version": "1.0.0",
+  "description": "Mini web-app de disponibilités des salles (CalDAV Infomaniak)",
+  "scripts": {
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc -p tsconfig.json",
+    "build:client": "node build-client.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
+    "dev": "npm run build:client && tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "check-caldav": "node dist/scripts/check-caldav.js",
+    "demo": "npm run build:client && tsx scripts/demo.ts"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.3",
+    "ical.js": "^2.2.1",
+    "luxon": "^3.7.2",
+    "tsdav": "^2.5.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/list": "^6.1.22",
+    "@fullcalendar/luxon3": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  }
+}

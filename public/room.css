@@ -1,0 +1,88 @@
+:root {
+  --busy-bg: #c0392b;
+  --busy-text: #fff;
+  --text: #222;
+  --muted: #666;
+  --border: #ddd;
+  --today: #fdf6e3;
+  --fc-border-color: var(--border);
+  --fc-today-bg-color: var(--today);
+  --fc-event-bg-color: var(--busy-bg);
+  --fc-event-border-color: var(--busy-bg);
+  --fc-event-text-color: var(--busy-text);
+  --fc-button-bg-color: #fff;
+  --fc-button-text-color: var(--text);
+  --fc-button-border-color: var(--border);
+  --fc-button-hover-bg-color: #f2f2f2;
+  --fc-button-hover-border-color: #ccc;
+  --fc-button-active-bg-color: #e8e8e8;
+  --fc-button-active-border-color: #bbb;
+  --fc-page-bg-color: transparent;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.room {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  gap: 8px;
+}
+body.height-auto .room { height: auto; }
+
+.room-title { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.room-calendar { flex: 1 1 auto; min-height: 0; }
+
+.room-error {
+  padding: 8px 12px;
+  border: 1px solid #e0b4b4;
+  background: #fff6f6;
+  color: #9f3a38;
+  border-radius: 4px;
+}
+
+.room-legend {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--busy-bg);
+}
+#legend-updated:not(:empty)::before { content: "· "; }
+
+.fc .fc-toolbar-title { font-size: 1.1rem; text-transform: capitalize; }
+.fc .fc-button { font-size: 0.85rem; padding: 0.3em 0.6em; box-shadow: none !important; }
+.fc .fc-button:disabled { opacity: 0.4; }
+.fc .fc-event { cursor: default; }
+.fc .fc-daygrid-event { font-size: 0.8rem; white-space: normal; }
+.fc-direction-ltr .fc-daygrid-event .fc-event-time { font-weight: 600; }
+.fc.is-loading { opacity: 0.6; transition: opacity 0.2s; }
+
+@media (max-width: 480px) {
+  html, body { font-size: 13px; }
+  .room { padding: 4px; }
+  .fc .fc-toolbar { flex-wrap: wrap; gap: 4px; }
+  .fc .fc-toolbar-title { font-size: 1rem; }
+  .fc .fc-daygrid-event { font-size: 0.68rem; }
+  .fc .fc-daygrid-day-number { padding: 2px; font-size: 0.75rem; }
+  .fc .fc-col-header-cell-cushion { padding: 2px 0; font-size: 0.75rem; }
+}

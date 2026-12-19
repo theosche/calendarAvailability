@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="/assets/room.css?v={{ASSET_VERSION}}">
+</head>
+<body>
+  <main class="room">
+    <h1 class="room-title" id="room-title" hidden>{{TITLE}}</h1>
+    <div class="room-error" id="room-error" role="alert" hidden></div>
+    <div class="room-calendar" id="calendar"></div>
+    <p class="room-legend" id="legend"><span class="legend-swatch" aria-hidden="true"></span><span id="legend-text"></span><span id="legend-updated"></span></p>
+  </main>
+  <script type="application/json" id="room-config">{{CONFIG_JSON}}</script>
+  <script src="/assets/room.js?v={{ASSET_VERSION}}" defer></script>
+</body>
+</html>

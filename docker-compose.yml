@@ -1,0 +1,21 @@
+services:
+  dispo-salles:
+    build: .
+    image: dispo-salles:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3000:3000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Variante avec Docker secret au lieu de CALDAV_PASSWORD dans .env :
+    #   1. retirer CALDAV_PASSWORD du .env
+    #   2. décommenter les lignes ci-dessous et créer caldav_password.secret
+    # environment:
+    #   CALDAV_PASSWORD_FILE: /run/secrets/caldav_password
+    # secrets: [caldav_password]
+
+# secrets:
+#   caldav_password:
+#     file: ./caldav_password.secret
