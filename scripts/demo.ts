@@ -1,5 +1,5 @@
 /**
- * Démo locale sans Infomaniak : sert les fixtures de test décalées sur le mois courant.
+ * Démo locale sans serveur CalDAV : sert les fixtures de test décalées sur le mois courant.
  * Usage : npm run demo   → http://localhost:3000/grande-salle
  */
 import { readdirSync, readFileSync } from 'node:fs';
